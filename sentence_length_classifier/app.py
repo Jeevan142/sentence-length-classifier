@@ -7,9 +7,13 @@ from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 # CONFIG
-TOKENIZER_PATH = "tokenizer.pkl"
-LABEL_MAP_PATH = "label_map.json"
-MODEL_PATH = "saved_model/best_model.h5"
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+TOKENIZER_PATH = os.path.join(BASE_DIR, "tokenizer.pkl")
+LABEL_MAP_PATH = os.path.join(BASE_DIR, "label_map.json")
+MODEL_PATH = os.path.join(BASE_DIR, "saved_model", "best_model.h5")
 MAX_SEQ_LEN = 60
 
 # --- MUST BE FIRST STREAMLIT COMMAND ---
